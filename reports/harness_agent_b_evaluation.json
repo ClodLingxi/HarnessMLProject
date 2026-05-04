@@ -1,0 +1,219 @@
+{
+  "agent": "Agent B",
+  "loop": 1,
+  "role": "train_validate_test_and_metric_alignment",
+  "memory_snapshot_read": "docs/harness_memory/agent_b.md",
+  "candidate_diff_source": "git diff -- .",
+  "evaluation_timestamp_note": "Generated during Agent B loop 1 evaluation after rerunning local_test and final_output through uv with UV_CACHE_DIR=.uv-cache.",
+  "commands_run": [
+    {
+      "command": "git diff -- .",
+      "status": "passed",
+      "notes": "Inspected Agent A candidate changes before evaluation."
+    },
+    {
+      "command": "uv run --project . --directory . python -m unittest discover tests",
+      "status": "blocked_then_passed",
+      "notes": "Initial uv run failed because /home/lingxi/.cache/uv was read-only. Rerun with UV_CACHE_DIR=.uv-cache passed 10 tests."
+    },
+    {
+      "command": "uv run --project . --directory . python scripts/local_test.py",
+      "status": "blocked_then_passed",
+      "notes": "Initial uv run failed because /home/lingxi/.cache/uv was read-only. Rerun with UV_CACHE_DIR=.uv-cache completed and wrote reports/local_test_metrics.json."
+    },
+    {
+      "command": "uv run --project . --directory . python scripts/final_output.py",
+      "status": "blocked_then_passed",
+      "notes": "Initial uv run failed because /home/lingxi/.cache/uv was read-only. Rerun with UV_CACHE_DIR=.uv-cache completed and wrote reports/final_output.json, reports/submissions/output.csv, and audit linkage."
+    }
+  ],
+  "candidate_diff_assessment": {
+    "official_profit_rule_alignment": "mostly_aligned",
+    "profit_hour_conversion_factor_removed": true,
+    "dispatch_constraints_preserved": true,
+    "tests_added_for_dispatch_rule": true,
+    "boundary_concerns": [
+      {
+        "severity": "high",
+        "area": "project_docs_and_configs",
+        "finding": "README.md, docs/final_output_format.md, docs/modeling_approach.md, configs/local_test.yaml, and configs/final_output.yaml contain literal Harness redaction placeholders. These are not appropriate project-facing docs/config values and can break config consumers or obscure the external submission contract."
+      },
+      {
+        "severity": "medium",
+        "area": "final_output_format_contract",
+        "finding": "docs/final_output_format.md no longer plainly documents the project-specific submission artifact path even though final_output writes reports/submissions/output.csv. The code produces the artifact, but the required documentation is partially redacted."
+      },
+      {
+        "severity": "medium",
+        "area": "audit_linkage_ordering",
+        "finding": "When local_test and final_output are run concurrently, final_output_manifest.json can link to an older local_test_metrics.json snapshot. A sequential rerun fixed the latest manifest, but the workflow does not enforce freshness."
+      },
+      {
+        "severity": "medium",
+        "area": "local_validation_protocol",
+        "finding": "local_test computes missing-value fill medians on the full training dataset before rolling-origin folds. This is a mild future-data leakage risk for offline validation and differs from a stricter fold-local preprocessing protocol."
+      }
+    ]
+  },
+  "local_test_metrics": {
+    "path": "reports/local_test_metrics.json",
+    "dataloader": "test_dataloader",
+    "primary_metric": "average_daily_profit",
+    "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit",
+    "profit_hour_conversion_factor": 1.0,
+    "average_daily_profit": 6701.650764915474,
+    "daily_profit_distribution": {
+      "count": 90,
+      "mean": 6701.650764915474,
+      "min": -12601.374237563015,
+      "p25": 3249.8478089165847,
+      "median": 7166.168653215596,
+      "p75": 9907.05344665516,
+      "max": 22481.78059746891
+    },
+    "oracle_average_daily_profit": 10755.665633204617,
+    "oracle_daily_profit_distribution": {
+      "count": 90,
+      "mean": 10755.665633204617,
+      "min": 922.5949328182962,
+      "p25": 7105.961380444609,
+      "median": 9610.89411049681,
+      "p75": 12795.17643796793,
+      "max": 31559.109426060364
+    },
+    "local_oracle_capture_ratio": 0.6230809875891185,
+    "price_forecast_mae": 0.5160276935804805,
+    "price_forecast_rmse": 0.731624968489959,
+    "rows_used": 34560,
+    "days_used": 360,
+    "dropped_incomplete_days": [
+      "2025-01-01",
+      "2025-01-06",
+      "2025-01-12",
+      "2025-09-29",
+      "2025-09-30"
+    ],
+    "dropped_without_target_rows": 117,
+    "gap_days_between_train_and_val": 1,
+    "folds": [
+      {
+        "fold_index": 0,
+        "train_days": 269,
+        "val_days": 30,
+        "mae": 0.7203799220697051,
+        "rmse": 1.04514174663372,
+        "average_daily_profit": 7512.434756447672,
+        "oracle_average_daily_profit": 14214.679835102821,
+        "oracle_capture_ratio": 0.5284983442184811
+      },
+      {
+        "fold_index": 1,
+        "train_days": 299,
+        "val_days": 30,
+        "mae": 0.3993420612226102,
+        "rmse": 0.5102272667604595,
+        "average_daily_profit": 6607.627347888719,
+        "oracle_average_daily_profit": 7832.379862518812,
+        "oracle_capture_ratio": 0.8436295817965824
+      },
+      {
+        "fold_index": 2,
+        "train_days": 329,
+        "val_days": 30,
+        "mae": 0.4283610974491264,
+        "rmse": 0.6395058920756974,
+        "average_daily_profit": 5984.890190410031,
+        "oracle_average_daily_profit": 10219.937201992218,
+        "oracle_capture_ratio": 0.5856092921239643
+      }
+    ],
+    "fold_profit_population_stdev": 627.1514450379703,
+    "fold_profit_cv_abs_mean": 0.09358163638147748
+  },
+  "final_output_artifacts": {
+    "canonical_output_path": "reports/final_output.json",
+    "submission_artifact_path": "reports/submissions/output.csv",
+    "manifest_path": "reports/final_output_manifest.json",
+    "local_test_audit_path": "reports/final_output_local_test_audit.json",
+    "canonical_output": {
+      "dataloader": "predict_dataloader",
+      "rows": 5664,
+      "days": 59,
+      "canonical_schema_version": "harness.final_output.v1",
+      "submission_artifacts": [
+        "reports/submissions/output.csv"
+      ],
+      "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit",
+      "source": {
+        "train_rows": 34922,
+        "predict_rows": 5664
+      },
+      "power_summary": {
+        "count_charge_steps": 472,
+        "count_discharge_steps": 472,
+        "count_idle_steps": 4720
+      }
+    },
+    "submission_csv_validation": {
+      "status": "passed",
+      "header": [
+        "times",
+        "实时价格",
+        "power"
+      ],
+      "rows_excluding_header": 5664,
+      "days": 59,
+      "first_timestamp": "2026-01-01 00:00:00",
+      "last_timestamp": "2026-02-28 23:45:00",
+      "strict_15_minute_cadence": true,
+      "allowed_power_values_observed": [
+        -1000,
+        0,
+        1000
+      ],
+      "active_days": 59,
+      "noop_days": 0,
+      "charge_steps": 472,
+      "discharge_steps": 472,
+      "idle_steps": 4720
+    },
+    "latest_manifest_linkage": {
+      "status": "passed_after_sequential_rerun",
+      "linked_offline_metrics_path": "reports/local_test_metrics.json",
+      "linked_primary_metric_name": "average_daily_profit",
+      "linked_primary_metric_value": 6701.650764915474,
+      "online_score_status": "pending_feedback"
+    }
+  },
+  "compatibility_checks": {
+    "local_and_final_share_loader_schema": true,
+    "local_and_final_share_feature_columns": true,
+    "local_and_final_share_design_matrix_builder": true,
+    "local_and_final_share_dispatch_optimizer": true,
+    "local_and_final_share_submission_validator": true,
+    "dtype_shape_contracts_checked": true,
+    "id_order_checked": true,
+    "submission_artifact_schema_checked": true,
+    "known_mismatch_or_risk": [
+      "local_test fill values are learned before folds rather than inside each training fold.",
+      "final_output_format.md is partially redacted and therefore does not fully document the produced external CSV path.",
+      "configs contain redacted string placeholders for numeric fields."
+    ]
+  },
+  "online_scores": {
+    "available": false,
+    "used_for_selection": false,
+    "notes": "No reports/latest_online_score.json or online_scores.jsonl was present. Online scores were not used to select, tune, rank, revert, or recommend a model or artifact."
+  },
+  "recommended_offline_proxy_improvements": [
+    "Make preprocessing fold-local in local_test: compute median fill values on each training fold and apply them to that fold's validation window.",
+    "Persist normalized decision metrics alongside raw average_daily_profit: model_profit/oracle_profit, model_profit minus no-op baseline, fold rank stability, and per-fold capture ratio.",
+    "Add stale-linkage protection to final_output by recording the local_test metrics timestamp/hash before and after final_output, or by requiring local_test to run immediately before final_output in the audit command.",
+    "Add a document/config lint that rejects Harness redaction markers in project-facing files outside intentionally redacted feedback reports.",
+    "Keep rolling-origin validation as the primary offline protocol, and add optional month/season-window summaries to detect distribution shift between training labels and the 2026 prediction horizon."
+  ],
+  "agent_b_completion_scope": {
+    "declared_goal_complete": false,
+    "reason": "Information-flow rule reserves goal_complete decisions for Agent A."
+  }
+}

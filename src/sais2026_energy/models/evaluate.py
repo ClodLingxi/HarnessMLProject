@@ -9,7 +9,7 @@ from sais2026_energy.data.load import TIME_FORMAT
 ROWS_PER_DAY = 96
 BLOCK_SIZE = 8
 POWER_VALUE = 1000
-INTERVAL_HOURS = 0.25
+SCORING_RULE = "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit"
 
 
 def accuracy(y_true: np.ndarray, y_pred: np.ndarray) -> float:
@@ -35,11 +35,9 @@ def optimize_day_power_schedule(predicted_prices: np.ndarray) -> np.ndarray:
     best_profit = 0.0
     best_pair: tuple[int, int] | None = None
     for charge_start in range(0, ROWS_PER_DAY - (2 * BLOCK_SIZE) + 1):
-        charge_cost = price[charge_start : charge_start + BLOCK_SIZE].sum() * POWER_VALUE * INTERVAL_HOURS
+        charge_cost = price[charge_start : charge_start + BLOCK_SIZE].sum() * POWER_VALUE
         for discharge_start in range(charge_start + BLOCK_SIZE, ROWS_PER_DAY - BLOCK_SIZE + 1):
-            discharge_gain = (
-                price[discharge_start : discharge_start + BLOCK_SIZE].sum() * POWER_VALUE * INTERVAL_HOURS
-            )
+            discharge_gain = price[discharge_start : discharge_start + BLOCK_SIZE].sum() * POWER_VALUE
             profit = discharge_gain - charge_cost
             if profit > best_profit:
                 best_profit = float(profit)
@@ -48,7 +46,7 @@ def optimize_day_power_schedule(predicted_prices: np.ndarray) -> np.ndarray:
     if best_pair is None:
         return np.zeros(ROWS_PER_DAY, dtype=int)
 
-    spread_threshold = max(20.0, 0.15 * float(np.std(price)) * POWER_VALUE * INTERVAL_HOURS * BLOCK_SIZE)
+    spread_threshold = max(80.0, 0.15 * float(np.std(price)) * POWER_VALUE * BLOCK_SIZE)
     if best_profit <= spread_threshold:
         return np.zeros(ROWS_PER_DAY, dtype=int)
 
@@ -64,7 +62,7 @@ def realized_daily_profit(true_prices: np.ndarray, power: np.ndarray) -> float:
     dispatch = np.asarray(power, dtype=float)
     if price.shape[0] != ROWS_PER_DAY or dispatch.shape[0] != ROWS_PER_DAY:
         raise ValueError("Profit computation expects one full 96-step day")
-    return float(np.sum(price * dispatch * INTERVAL_HOURS))
+    return float(np.sum(price * dispatch))
 
 
 def summarize_distribution(values: np.ndarray) -> dict[str, float]:
@@ -83,7 +81,9 @@ def summarize_distribution(values: np.ndarray) -> dict[str, float]:
 
 
 def validate_submission_rows(times: list[str], prices: np.ndarray, power: np.ndarray) -> None:
-    if len(times) != prices.shape[0] or len(times) != power.shape[0]:
+    price_arr = np.asarray(prices, dtype=float)
+    power_arr = np.asarray(power, dtype=int)
+    if len(times) != price_arr.shape[0] or len(times) != power_arr.shape[0]:
         raise ValueError("Submission arrays are not row-aligned")
     if len(times) % ROWS_PER_DAY != 0:
         raise ValueError("Submission row count must be divisible by 96")
@@ -96,7 +96,7 @@ def validate_submission_rows(times: list[str], prices: np.ndarray, power: np.nda
             raise ValueError("Submission cadence must be 15 minutes")
 
     allowed = {-POWER_VALUE, 0, POWER_VALUE}
-    observed = set(int(v) for v in power.tolist())
+    observed = set(int(v) for v in power_arr.tolist())
     if not observed.issubset(allowed):
         raise ValueError(f"Power values outside allowed domain: {sorted(observed - allowed)}")
 
@@ -104,7 +104,7 @@ def validate_submission_rows(times: list[str], prices: np.ndarray, power: np.nda
     for day_idx in range(day_count):
         start = day_idx * ROWS_PER_DAY
         end = start + ROWS_PER_DAY
-        _validate_single_day_power_constraints(power[start:end])
+        _validate_single_day_power_constraints(power_arr[start:end])
 
 
 def _validate_single_day_power_constraints(day_power: np.ndarray) -> None:
@@ -119,11 +119,15 @@ def _validate_single_day_power_constraints(day_power: np.ndarray) -> None:
     if discharge_blocks and discharge_blocks[0][1] != BLOCK_SIZE:
         raise ValueError("Discharge block must be exactly 8 contiguous steps")
 
-    if charge_blocks and discharge_blocks:
-        charge_start = charge_blocks[0][0]
-        discharge_start = discharge_blocks[0][0]
-        if discharge_start < charge_start + BLOCK_SIZE:
-            raise ValueError("Discharge must start at least 8 steps after charge start")
+    if bool(charge_blocks) != bool(discharge_blocks):
+        raise ValueError("Charge and discharge operations must be paired on the same day")
+    if not charge_blocks and not discharge_blocks:
+        return
+
+    charge_start = charge_blocks[0][0]
+    discharge_start = discharge_blocks[0][0]
+    if discharge_start < charge_start + BLOCK_SIZE:
+        raise ValueError("Discharge must start at least 8 steps after charge start")
 
 
 def _find_contiguous_blocks(arr: np.ndarray, value: int) -> list[tuple[int, int]]:

@@ -6,6 +6,21 @@
   "submission_artifacts": [
     "reports/submissions/output.csv"
   ],
+  "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit",
+  "dispatch_constraints": {
+    "allowed_power_values": [
+      -1000,
+      0,
+      1000
+    ],
+    "rows_per_day": 96,
+    "operation_length_points": 8,
+    "max_charge_operations_per_day": 1,
+    "max_discharge_operations_per_day": 1,
+    "charge_discharge_pair_required": true,
+    "discharge_after_charge": true,
+    "no_operation_allowed": true
+  },
   "price_prediction_summary": {
     "count": 5664,
     "mean": 0.7591671266314179,

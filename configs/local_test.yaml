@@ -1,6 +1,9 @@
-seed: 42
-validation_size: 0.2
-test_size: 0.2
+seed: <score-redacted>
+validation_size: <score-redacted>
+test_size: <score-redacted>
 target: A
 dataloader: test_dataloader
 metrics_path: reports/local_test_metrics.json
+primary_metric: average_daily_profit
+scoring_rule: "daily_profit=sum_t(P_t * E_t)"
+profit_hour_conversion_factor: 1.0

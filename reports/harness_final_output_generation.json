@@ -1,0 +1,53 @@
+{
+  "project": "/home/lingxi/PycharmProjects/HarnessMLProject/runs/20260504T181317Z_iterate_project_Sais2026Energy/workspaces/agent_c_alignment_audit/project",
+  "required_reports": [
+    "reports/final_output.json",
+    "reports/final_output_manifest.json",
+    "reports/final_output_history.jsonl"
+  ],
+  "fresh_before": {
+    "is_latest": true,
+    "missing": [],
+    "changed_paths_checked": [
+      "README.md",
+      "configs/final_output.yaml",
+      "configs/local_test.yaml",
+      "docs/final_output_format.md",
+      "docs/modeling_approach.md",
+      "docs/problem_definition.md",
+      "reports/harness_agent_a_notes.md",
+      "scripts/final_output.py",
+      "src/sais2026_energy/models/evaluate.py",
+      "src/sais2026_energy/models/train.py",
+      "src/sais2026_energy/pipelines/workflows.py",
+      "tests/test_dispatch_rules.py"
+    ],
+    "newest_changed_file_mtime": 1777918684.34086,
+    "oldest_required_output_mtime": 1777918784.465829,
+    "reason": "required final_output reports exist and are not older than candidate changes"
+  },
+  "ran_command": false,
+  "command": null,
+  "returncode": null,
+  "fresh_after": {
+    "is_latest": true,
+    "missing": [],
+    "changed_paths_checked": [
+      "README.md",
+      "configs/final_output.yaml",
+      "configs/local_test.yaml",
+      "docs/final_output_format.md",
+      "docs/modeling_approach.md",
+      "docs/problem_definition.md",
+      "reports/harness_agent_a_notes.md",
+      "scripts/final_output.py",
+      "src/sais2026_energy/models/evaluate.py",
+      "src/sais2026_energy/models/train.py",
+      "src/sais2026_energy/pipelines/workflows.py",
+      "tests/test_dispatch_rules.py"
+    ],
+    "newest_changed_file_mtime": 1777918684.34086,
+    "oldest_required_output_mtime": 1777918784.465829,
+    "reason": "required final_output reports exist and are not older than candidate changes"
+  }
+}

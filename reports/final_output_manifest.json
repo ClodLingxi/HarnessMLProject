@@ -1,25 +1,39 @@
 {
   "artifact_path": "reports/final_output.json",
-  "artifact_sha256": "356161ce29d49b4b2336aed10512e1e81007386b634efe8576739e37279cdcd7",
-  "artifact_snapshot_path": "reports/artifacts/final_output_20260504T072301Z_356161ce.json",
+  "artifact_sha256": "f8ed5defebdcd89a26f5ae301f66d666a5ad18c3ab0c6f3f7d41c2876866c595",
+  "artifact_snapshot_path": "reports/artifacts/final_output_20260504T181944Z_f8ed5def.json",
   "canonical_artifact_path": "reports/final_output.json",
-  "canonical_artifact_sha256": "356161ce29d49b4b2336aed10512e1e81007386b634efe8576739e37279cdcd7",
-  "generated_at_utc": "2026-05-04T07:23:01Z",
+  "canonical_artifact_sha256": "f8ed5defebdcd89a26f5ae301f66d666a5ad18c3ab0c6f3f7d41c2876866c595",
+  "generated_at_utc": "2026-05-04T18:19:44Z",
   "model_path": "models/exported/final_model.json",
   "model_sha256": "f694bcb572e63d1b38c5bb5f48feef495b59cf8815e2d41aa18050680308003e",
   "offline_metrics": {
-    "average_daily_profit": 1675.4126912288684,
+    "average_daily_profit": 6701.650764915474,
     "daily_profit_distribution": {
       "count": 90,
-      "max": 5620.445149367228,
-      "mean": 1675.4126912288684,
-      "median": 1791.542163303899,
-      "min": -3150.343559390754,
-      "p25": 812.4619522291462,
-      "p75": 2476.76336166379
+      "max": 22481.78059746891,
+      "mean": 6701.650764915474,
+      "median": 7166.168653215596,
+      "min": -12601.374237563015,
+      "p25": 3249.8478089165847,
+      "p75": 9907.05344665516
     },
     "dataloader": "test_dataloader",
     "days_used": 360,
+    "dispatch_constraints": {
+      "allowed_power_values": [
+        -1000,
+        0,
+        1000
+      ],
+      "charge_discharge_pair_required": true,
+      "discharge_after_charge": true,
+      "max_charge_operations_per_day": 1,
+      "max_discharge_operations_per_day": 1,
+      "no_operation_allowed": true,
+      "operation_length_points": 8,
+      "rows_per_day": 96
+    },
     "dropped_incomplete_days": [
       "2025-01-01",
       "2025-01-06",
@@ -30,68 +44,124 @@
     "dropped_without_target_rows": 117,
     "folds": [
       {
-        "average_daily_profit": 1878.108689111918,
+        "average_daily_profit": 7512.434756447672,
         "daily_profit_distribution": {
           "count": 30,
-          "max": 5620.445149367228,
-          "mean": 1878.108689111918,
-          "median": 2247.534708849342,
-          "min": -3150.343559390754,
-          "p25": 620.409301999635,
-          "p75": 3011.4683664473614
+          "max": 22481.78059746891,
+          "mean": 7512.434756447672,
+          "median": 8990.138835397369,
+          "min": -12601.374237563015,
+          "p25": 2481.63720799854,
+          "p75": 12045.873465789446
         },
         "fold_index": 0,
         "mae": 0.7203799220697051,
+        "oracle_average_daily_profit": 14214.679835102821,
+        "oracle_daily_profit_distribution": {
+          "count": 30,
+          "max": 27690.118497155396,
+          "mean": 14214.679835102821,
+          "median": 13959.9414058846,
+          "min": 3072.1838617718595,
+          "p25": 10128.233651691457,
+          "p75": 18418.75443340444
+        },
         "rmse": 1.04514174663372,
         "train_days": 269,
         "val_days": 30
       },
       {
-        "average_daily_profit": 1651.9068369721797,
+        "average_daily_profit": 6607.627347888719,
         "daily_profit_distribution": {
           "count": 30,
-          "max": 3110.4341704822286,
-          "mean": 1651.9068369721797,
-          "median": 1791.542163303899,
-          "min": 97.51112633476001,
-          "p25": 958.21684014571,
-          "p75": 2265.6012650531648
+          "max": 12441.736681928915,
+          "mean": 6607.627347888719,
+          "median": 7166.168653215596,
+          "min": 390.04450533904003,
+          "p25": 3832.86736058284,
+          "p75": 9062.405060212659
         },
         "fold_index": 1,
         "mae": 0.3993420612226102,
+        "oracle_average_daily_profit": 7832.379862518812,
+        "oracle_daily_profit_distribution": {
+          "count": 30,
+          "max": 13361.719716678785,
+          "mean": 7832.379862518812,
+          "median": 7760.749273798616,
+          "min": 922.5949328182962,
+          "p25": 6303.5439817114075,
+          "p75": 10082.589858071191
+        },
         "rmse": 0.5102272667604595,
         "train_days": 299,
         "val_days": 30
       },
       {
-        "average_daily_profit": 1496.2225476025078,
+        "average_daily_profit": 5984.890190410031,
         "daily_profit_distribution": {
           "count": 30,
-          "max": 2990.4801270662037,
-          "mean": 1496.2225476025078,
-          "median": 1732.2912874352514,
-          "min": -2416.5855164897976,
-          "p25": 805.1138017254323,
-          "p75": 2387.456172166979
+          "max": 11961.920508264815,
+          "mean": 5984.890190410031,
+          "median": 6929.165149741006,
+          "min": -9666.34206595919,
+          "p25": 3220.455206901729,
+          "p75": 9549.824688667915
         },
         "fold_index": 2,
         "mae": 0.4283610974491264,
+        "oracle_average_daily_profit": 10219.937201992218,
+        "oracle_daily_profit_distribution": {
+          "count": 30,
+          "max": 31559.109426060364,
+          "mean": 10219.937201992218,
+          "median": 9131.361078036234,
+          "min": 1382.2635419667454,
+          "p25": 7171.798868327166,
+          "p75": 11690.723727762877
+        },
         "rmse": 0.6395058920756974,
         "train_days": 329,
         "val_days": 30
       }
     ],
     "gap_days_between_train_and_val": 1,
+    "oracle_average_daily_profit": 10755.665633204617,
+    "oracle_daily_profit_distribution": {
+      "count": 90,
+      "max": 31559.109426060364,
+      "mean": 10755.665633204617,
+      "median": 9610.89411049681,
+      "min": 922.5949328182962,
+      "p25": 7105.961380444609,
+      "p75": 12795.17643796793
+    },
     "price_forecast_mae": 0.5160276935804805,
     "price_forecast_rmse": 0.731624968489959,
     "primary_metric": "average_daily_profit",
-    "rows_used": 34560
+    "rows_used": 34560,
+    "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit"
   },
   "offline_metrics_path": "reports/local_test_metrics.json",
   "online_score_status": "pending_feedback",
   "output_summary": {
     "dataloader": "predict_dataloader",
+    "dispatch_constraints": {
+      "allowed_power_values": [
+        -1000,
+        0,
+        1000
+      ],
+      "charge_discharge_pair_required": true,
+      "discharge_after_charge": true,
+      "max_charge_operations_per_day": 1,
+      "max_discharge_operations_per_day": 1,
+      "no_operation_allowed": true,
+      "operation_length_points": 8,
+      "rows_per_day": 96
+    },
     "rows": 5664,
+    "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit",
     "submission_format": "csv"
   },
   "primary_submission_artifact_path": "reports/submissions/output.csv",
@@ -100,7 +170,7 @@
     {
       "artifact_path": "reports/submissions/output.csv",
       "artifact_sha256": "802fa37305cf77f59e670ccd3c7b3bcf7d79046f06abb1ab8164e910723587e9",
-      "artifact_snapshot_path": "reports/artifacts/output_20260504T072301Z_802fa373.csv"
+      "artifact_snapshot_path": "reports/artifacts/output_20260504T181944Z_802fa373.csv"
     }
   ]
 }

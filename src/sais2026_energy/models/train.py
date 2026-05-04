@@ -18,7 +18,12 @@ def train_baseline(x: np.ndarray, y: np.ndarray, ridge_alpha: float = 1e-3) -> d
     reg = np.eye(gram.shape[0], dtype=float) * ridge_alpha
     reg[0, 0] = 0.0
 
-    beta = np.linalg.solve(gram + reg, design.T @ y)
+    system = gram + reg
+    rhs = design.T @ y
+    try:
+        beta = np.linalg.solve(system, rhs)
+    except np.linalg.LinAlgError:
+        beta = np.linalg.lstsq(system, rhs, rcond=None)[0]
 
     return {
         "model_type": "ridge_linear_regression",

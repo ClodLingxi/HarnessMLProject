@@ -1,0 +1,143 @@
+{
+  "agent": "Agent C",
+  "role": "online_offline_alignment_audit",
+  "audited_at_utc": "2026-05-04T18:24:14Z",
+  "approved": true,
+  "approval_rationale": "No blocking leakage, online-feedback overfitting, local_test/final_output feature mismatch, material evaluation-protocol invalidity, or stale/missing final_output artifact was found. The latest final_output manifest and history entry are current, the canonical JSON and project CSV exist with matching hashes, and local_test/final_output scoring use the official point-sum daily Profit rule.",
+  "risks": [
+    {
+      "id": "project_facing_redaction_placeholders",
+      "severity": "medium",
+      "blocking": false,
+      "description": "Some project-facing docs/configs still contain literal Harness redaction placeholders. This obscures parts of the human-readable contract and can break any future config consumer that expects numeric YAML scalars, although the current Python workflows do not read those YAML values and the code/report artifacts state the exact rule.",
+      "evidence": [
+        "docs/final_output_format.md includes redacted row-count and power-domain bullets, then later states the exact power domain {-1000, 0, 1000} and point-sum Profit rule.",
+        "configs/local_test.yaml and configs/final_output.yaml contain redacted seed/size values, but scripts/local_test.py and scripts/final_output.py call the workflow functions directly."
+      ]
+    },
+    {
+      "id": "fold_global_missing_value_fill_policy",
+      "severity": "low",
+      "blocking": false,
+      "description": "local_test computes missing-value fill medians before rolling-origin fold construction. A stricter protocol would fit fill values inside each training fold and apply them to that fold's validation rows. This is not material for the current run because the profiled CSV feature and target sources have zero missing cells.",
+      "evidence": [
+        "src/sais2026_energy/pipelines/workflows.py preprocesses the full training dataset before _build_forward_folds.",
+        "reports/data_profile.json reports zero missing values for the training predict-time feature columns, target column, and predict feature columns."
+      ]
+    },
+    {
+      "id": "final_output_linkage_freshness_guard",
+      "severity": "low",
+      "blocking": false,
+      "description": "Agent B observed that concurrent local_test/final_output execution can temporarily link final_output to an older local metrics snapshot. The latest sequentially refreshed manifest and audit row are correct, so this is a workflow hardening item rather than a current failure.",
+      "evidence": [
+        "reports/final_output_manifest.json generated_at_utc is 2026-05-04T18:19:44Z and links reports/local_test_metrics.json with average_daily_profit 6701.650764915474.",
+        "reports/harness_final_output_generation.json fresh_before.is_latest and fresh_after.is_latest are both true."
+      ]
+    },
+    {
+      "id": "market_regime_shift",
+      "severity": "low",
+      "blocking": false,
+      "description": "The offline proxy uses 2025 labeled data while final_output predicts a 2026 horizon. This is expected for the task but means online performance can differ from local rolling-origin Profit.",
+      "evidence": [
+        "local_test reports 90 validation days from complete 2025 folds.",
+        "submission CSV covers 2026-01-01 00:00:00 through 2026-02-28 23:45:00."
+      ]
+    }
+  ],
+  "evidence": {
+    "final_output_generation": {
+      "generation_report_path": "reports/harness_final_output_generation.json",
+      "fresh_before_is_latest": true,
+      "fresh_after_is_latest": true,
+      "missing_required_reports_after": [],
+      "ran_command": false,
+      "reason": "required final_output reports exist and are not older than candidate changes"
+    },
+    "latest_manifest_and_history": {
+      "manifest_path": "reports/final_output_manifest.json",
+      "history_path": "reports/final_output_history.jsonl",
+      "generated_at_utc": "2026-05-04T18:19:44Z",
+      "canonical_artifact_path": "reports/final_output.json",
+      "canonical_artifact_sha256": "f8ed5defebdcd89a26f5ae301f66d666a5ad18c3ab0c6f3f7d41c2876866c595",
+      "primary_submission_artifact_path": "reports/submissions/output.csv",
+      "primary_submission_artifact_sha256": "802fa37305cf77f59e670ccd3c7b3bcf7d79046f06abb1ab8164e910723587e9",
+      "model_path": "models/exported/final_model.json",
+      "model_sha256": "f694bcb572e63d1b38c5bb5f48feef495b59cf8815e2d41aa18050680308003e",
+      "online_score_status": "pending_feedback"
+    },
+    "artifact_validation": {
+      "canonical_artifact_exists": true,
+      "submission_artifact_exists": true,
+      "model_artifact_exists": true,
+      "computed_canonical_sha256_matches_manifest": true,
+      "computed_submission_sha256_matches_manifest": true,
+      "computed_model_sha256_matches_manifest": true,
+      "submission_header": [
+        "times",
+        "实时价格",
+        "power"
+      ],
+      "submission_rows": 5664,
+      "submission_days": 59,
+      "first_timestamp": "2026-01-01 00:00:00",
+      "last_timestamp": "2026-02-28 23:45:00",
+      "observed_power_values": [
+        -1000,
+        0,
+        1000
+      ],
+      "invalid_dispatch_days": 0
+    },
+    "metric_alignment": {
+      "scoring_rule": "daily_profit=sum_t(P_t * E_t); final_score=average_daily_profit",
+      "no_hour_conversion_factor_found_in_scoring_code": true,
+      "local_primary_metric": "average_daily_profit",
+      "local_average_daily_profit": 6701.650764915474,
+      "oracle_average_daily_profit": 10755.665633204617,
+      "profit_function": "src/sais2026_energy/models/evaluate.py::realized_daily_profit returns sum(price * power) over one 96-step day",
+      "dispatch_optimizer": "src/sais2026_energy/models/evaluate.py::optimize_day_power_schedule evaluates 8-step charge/discharge blocks without a 0.25 factor",
+      "submission_validator": "src/sais2026_energy/models/evaluate.py::validate_submission_rows enforces 96-row days, strict 15-minute cadence, allowed power values, paired 8-step operations, discharge after charge, and no-operation days"
+    },
+    "local_final_feature_alignment": {
+      "training_loader_uses_predict_time_columns_only": true,
+      "predict_loader_uses_same_feature_columns": true,
+      "feature_columns": [
+        "系统负荷预测值",
+        "风光总加预测值",
+        "联络线预测值",
+        "风电预测值",
+        "光伏预测值",
+        "水电预测值",
+        "非市场化机组预测值"
+      ],
+      "shared_design_matrix_builder": "src/sais2026_energy/features/build.py::build_design_matrix",
+      "shared_dispatch_validator": "src/sais2026_energy/models/evaluate.py::validate_submission_rows",
+      "hidden_or_future_label_features_used_by_final_output": false
+    },
+    "temporal_validation": {
+      "split_type": "forward_chaining_complete_days",
+      "fold_count": 3,
+      "validation_days_per_fold": 30,
+      "gap_days_between_train_and_val": 1,
+      "random_split_found": false,
+      "rolling_origin_validation_present": true
+    },
+    "leakage_and_feedback_checks": {
+      "online_score_files_present": false,
+      "agent_a_notes_report_no_local_or_online_scores_inspected": true,
+      "agent_a_memory_redacts_concrete_feedback_values": true,
+      "agent_b_c_visible_scores_treated_as_audit_context_only": true,
+      "online_or_local_scores_used_by_agent_a_for_model_selection": false,
+      "submission_artifacts_used_as_training_features": false
+    },
+    "docs_final_output_format_check": {
+      "canonical_artifact_documented": true,
+      "project_csv_schema_documented": true,
+      "project_csv_path_produced": "reports/submissions/output.csv",
+      "documentation_has_redaction_placeholders": true,
+      "blocking_artifact_absence": false
+    }
+  }
+}

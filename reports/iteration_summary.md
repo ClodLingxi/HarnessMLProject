@@ -41,3 +41,11 @@
 ## Next Recommended Experiment
 
 - Test a tree-ensemble price model with the same leakage-safe features and compare rolling-fold daily-profit stability.
+
+## Agent C Alignment Audit
+
+- Approval: `true`.
+- Required reports and submission artifacts are current and present: `reports/final_output.json`, `reports/final_output_manifest.json`, `reports/final_output_history.jsonl`, and `reports/submissions/output.csv`.
+- The latest final_output manifest links the no-hour-factor local metric rule, the canonical artifact, the submission CSV, and the model hash.
+- Agent C found no blocking leakage, no Agent A use of online/local concrete scores for model selection, and no local_test/final_output feature mismatch.
+- Remaining risks are documentation/config redaction placeholders, fold-global missing-value fill policy, final_output/local_test freshness hardening, and expected 2025-to-2026 distribution shift.

@@ -46,6 +46,8 @@ def main() -> int:
         {
             "rows": result["output"].get("rows"),
             "dataloader": result["output"].get("dataloader"),
+            "scoring_rule": result["output"].get("scoring_rule"),
+            "dispatch_constraints": result["output"].get("dispatch_constraints"),
             "submission_format": "csv",
         },
         model_path,

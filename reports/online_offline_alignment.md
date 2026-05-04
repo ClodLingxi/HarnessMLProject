@@ -27,3 +27,12 @@ Machine-readable alignment rows live in `reports/final_output_local_test_audit.j
 - Distribution shift in wind/solar-related features may reduce online spread-ranking quality.
 - Offline profit uses local 2025 labels and may not fully match online 2026 market dynamics.
 - No netCDF features included in this baseline.
+
+## Agent C Audit Addendum
+
+- Agent C approval: `true`.
+- Latest final_output generation is fresh per `reports/harness_final_output_generation.json`; Harness found required reports present and newer than candidate changes.
+- Latest manifest/history record is `2026-05-04T18:19:44Z` and links the current canonical JSON plus `reports/submissions/output.csv`.
+- Submission artifact schema and dispatch constraints were rechecked: 5664 rows, `59 x 96` days, columns `times`, `实时价格`, `power`, allowed power values exactly `{-1000, 0, 1000}`, and zero invalid dispatch days.
+- Leakage check found no online score files and no evidence that Agent A used concrete local/online feedback for model or artifact selection.
+- Non-blocking follow-ups: remove project-facing redaction placeholders, make missing-value fill fold-local, and add a final_output/local_test freshness guard.

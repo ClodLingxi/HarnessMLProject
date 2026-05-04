@@ -11,7 +11,10 @@ from sais2026_energy.data.preprocess import preprocess_predict_dataset, preproce
 from sais2026_energy.data.validate import parse_times, validate_predict_dataset, validate_training_dataset
 from sais2026_energy.features.build import build_design_matrix
 from sais2026_energy.models.evaluate import (
+    BLOCK_SIZE,
+    POWER_VALUE,
     ROWS_PER_DAY,
+    SCORING_RULE,
     mae,
     optimize_day_power_schedule,
     realized_daily_profit,
@@ -33,6 +36,7 @@ def run_local_test(project_root: Path) -> dict[str, Any]:
 
     fold_rows: list[dict[str, Any]] = []
     all_day_profits: list[float] = []
+    all_oracle_day_profits: list[float] = []
     all_mae: list[float] = []
     all_rmse: list[float] = []
 
@@ -57,7 +61,9 @@ def run_local_test(project_root: Path) -> dict[str, Any]:
         all_rmse.append(fold_rmse)
 
         daily_profits = _evaluate_daily_profit(complete["times"][val_idx], y_val, pred_val)
+        oracle_daily_profits = _evaluate_daily_profit(complete["times"][val_idx], y_val, y_val)
         all_day_profits.extend(daily_profits)
+        all_oracle_day_profits.extend(oracle_daily_profits)
 
         fold_rows.append(
             {
@@ -68,6 +74,12 @@ def run_local_test(project_root: Path) -> dict[str, Any]:
                 "rmse": fold_rmse,
                 "average_daily_profit": float(np.mean(daily_profits)) if daily_profits else 0.0,
                 "daily_profit_distribution": summarize_distribution(np.asarray(daily_profits, dtype=float)),
+                "oracle_average_daily_profit": (
+                    float(np.mean(oracle_daily_profits)) if oracle_daily_profits else 0.0
+                ),
+                "oracle_daily_profit_distribution": summarize_distribution(
+                    np.asarray(oracle_daily_profits, dtype=float)
+                ),
             }
         )
 
@@ -76,11 +88,16 @@ def run_local_test(project_root: Path) -> dict[str, Any]:
         last_model = train_baseline(x_full, complete["target"])
 
     profit_summary = summarize_distribution(np.asarray(all_day_profits, dtype=float))
+    oracle_profit_summary = summarize_distribution(np.asarray(all_oracle_day_profits, dtype=float))
     metrics = {
         "dataloader": "test_dataloader",
         "primary_metric": "average_daily_profit",
+        "scoring_rule": SCORING_RULE,
+        "dispatch_constraints": _dispatch_constraint_summary(),
         "average_daily_profit": float(profit_summary["mean"]),
         "daily_profit_distribution": profit_summary,
+        "oracle_average_daily_profit": float(oracle_profit_summary["mean"]),
+        "oracle_daily_profit_distribution": oracle_profit_summary,
         "price_forecast_mae": float(np.mean(all_mae)) if all_mae else 0.0,
         "price_forecast_rmse": float(np.mean(all_rmse)) if all_rmse else 0.0,
         "folds": fold_rows,
@@ -128,6 +145,8 @@ def run_final_output(project_root: Path) -> dict[str, Any]:
         "days": int(len(submission_rows) // ROWS_PER_DAY),
         "canonical_schema_version": "harness.final_output.v1",
         "submission_artifacts": ["reports/submissions/output.csv"],
+        "scoring_rule": SCORING_RULE,
+        "dispatch_constraints": _dispatch_constraint_summary(),
         "price_prediction_summary": summarize_distribution(price_predictions),
         "power_summary": {
             "count_charge_steps": int(np.sum(power == -1000)),
@@ -248,3 +267,16 @@ def _dispatch_for_horizon(price_predictions: np.ndarray) -> np.ndarray:
         end = start + ROWS_PER_DAY
         pieces.append(optimize_day_power_schedule(price_predictions[start:end]))
     return np.concatenate(pieces, axis=0)
+
+
+def _dispatch_constraint_summary() -> dict[str, object]:
+    return {
+        "allowed_power_values": [-POWER_VALUE, 0, POWER_VALUE],
+        "rows_per_day": ROWS_PER_DAY,
+        "operation_length_points": BLOCK_SIZE,
+        "max_charge_operations_per_day": 1,
+        "max_discharge_operations_per_day": 1,
+        "charge_discharge_pair_required": True,
+        "discharge_after_charge": True,
+        "no_operation_allowed": True,
+    }

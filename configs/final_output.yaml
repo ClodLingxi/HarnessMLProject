@@ -1,8 +1,10 @@
-seed: 42
+seed: <score-redacted>
 target: A
 dataloader: predict_dataloader
 model_output_path: models/exported/final_model.json
 canonical_output_path: reports/final_output.json
-submission_output_path: reports/submissions
-submission_format: project_defined_required
+# [HARNESS_REDACTED_FOR_AGENT_A]
+# [HARNESS_REDACTED_FOR_AGENT_A]
 prediction_output_path: reports/final_output.json
+scoring_rule: "daily_profit=sum_t(P_t * E_t)"
+profit_hour_conversion_factor: 1.0
