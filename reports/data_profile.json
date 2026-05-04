@@ -1,0 +1,581 @@
+{
+  "schema_version": "harness.data_profile.v1",
+  "generated_at_utc": "2026-05-04T07:15:15Z",
+  "profile_status": "completed_with_limited_netcdf_introspection",
+  "source_project": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy",
+  "profiling_limits": {
+    "mode": "full_csv_plus_netcdf_metadata",
+    "max_rows_per_source": null,
+    "max_files_per_role": null,
+    "notes": "All CSV rows were profiled. NetCDF contents were profiled at file/container level only because netCDF reader libraries were unavailable in this isolated environment."
+  },
+  "data_sources": [
+    {
+      "name": "boundary_train_features",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/train/mengxi_boundary_anon_filtered.csv",
+      "role": "train",
+      "format": "csv",
+      "size_bytes": 9919442,
+      "shape": [
+        35039,
+        15
+      ],
+      "rank": 2,
+      "sample_count": 35039,
+      "row_count": 35039,
+      "dtype_summary": {
+        "times": "datetime_str(%Y-%m-%d %H:%M:%S)",
+        "系统负荷实际值": "float64",
+        "系统负荷预测值": "float64",
+        "风光总加实际值": "float64",
+        "风光总加预测值": "float64",
+        "联络线实际值": "float64",
+        "联络线预测值": "float64",
+        "风电实际值": "float64",
+        "风电预测值": "float64",
+        "光伏实际值": "float64",
+        "光伏预测值": "float64",
+        "水电实际值": "float64",
+        "水电预测值": "float64",
+        "非市场化机组实际值": "float64",
+        "非市场化机组预测值": "float64"
+      },
+      "missing_values": {
+        "times": 0,
+        "系统负荷实际值": 0,
+        "系统负荷预测值": 0,
+        "风光总加实际值": 0,
+        "风光总加预测值": 0,
+        "联络线实际值": 0,
+        "联络线预测值": 0,
+        "风电实际值": 0,
+        "风电预测值": 0,
+        "光伏实际值": 0,
+        "光伏预测值": 0,
+        "水电实际值": 0,
+        "水电预测值": 0,
+        "非市场化机组实际值": 0,
+        "非市场化机组预测值": 0
+      },
+      "numeric_summary": {
+        "光伏实际值": {
+          "count": 35039,
+          "min": -0.0323539308110079,
+          "max": 1.6510848714469406,
+          "mean": 0.31677119867040326,
+          "std": 0.399518409401669
+        },
+        "光伏预测值": {
+          "count": 35039,
+          "min": 0.0,
+          "max": 1.8424313550663949,
+          "mean": 0.4202540640605936,
+          "std": 0.5432015350100183
+        },
+        "水电实际值": {
+          "count": 35039,
+          "min": -0.0838803795464148,
+          "max": 0.1383718747642957,
+          "mean": 0.016118399195074146,
+          "std": 0.04986176734519934
+        },
+        "水电预测值": {
+          "count": 35039,
+          "min": 0.0,
+          "max": 0.1371600487657822,
+          "mean": 0.03529493851360563,
+          "std": 0.029686004993087982
+        },
+        "系统负荷实际值": {
+          "count": 35039,
+          "min": 2.6054118710402174,
+          "max": 3.5452923338456586,
+          "mean": 2.954026224764286,
+          "std": 0.13076072577160044
+        },
+        "系统负荷预测值": {
+          "count": 35039,
+          "min": 2.6012181676425836,
+          "max": 3.447722107472286,
+          "mean": 2.9527290709723584,
+          "std": 0.13319555610246442
+        },
+        "联络线实际值": {
+          "count": 35039,
+          "min": 0.0002202044927854,
+          "max": 0.3639896111160169,
+          "mean": 0.17860536033189967,
+          "std": 0.06813961579801205
+        },
+        "联络线预测值": {
+          "count": 35039,
+          "min": 0.0009432326203707,
+          "max": 0.2945417425935654,
+          "mean": 0.18386946508366184,
+          "std": 0.0629359187785663
+        },
+        "非市场化机组实际值": {
+          "count": 35039,
+          "min": 0.0,
+          "max": 0.944207410959856,
+          "mean": 0.5732600567647709,
+          "std": 0.09147109680570532
+        },
+        "非市场化机组预测值": {
+          "count": 35039,
+          "min": 0.0740721628709459,
+          "max": 1.3708851737003662,
+          "mean": 0.6532064869061668,
+          "std": 0.17599616789628805
+        },
+        "风光总加实际值": {
+          "count": 35039,
+          "min": 0.0208815572521636,
+          "max": 2.3305559893287544,
+          "mean": 1.1067890030116714,
+          "std": 0.5316886294192198
+        },
+        "风光总加预测值": {
+          "count": 35039,
+          "min": 0.0897648887787799,
+          "max": 3.709169358922419,
+          "mean": 1.3241567628579733,
+          "std": 0.7454547011222032
+        },
+        "风电实际值": {
+          "count": 35039,
+          "min": -0.0476819868581781,
+          "max": 1.8085521224343413,
+          "mean": 0.7900178043412586,
+          "std": 0.4189451392804142
+        },
+        "风电预测值": {
+          "count": 35039,
+          "min": 0.0832814794290938,
+          "max": 2.1753749378524385,
+          "mean": 0.9039026987973815,
+          "std": 0.5021906604828754
+        }
+      },
+      "categorical_summary": {},
+      "id_columns": [
+        "times"
+      ],
+      "timestamp_columns": [
+        "times"
+      ],
+      "time_range": {
+        "times": {
+          "min": "2025-01-01 00:15:00",
+          "max": "2025-12-31 23:45:00"
+        }
+      },
+      "target": null,
+      "notes": "15 predicted+actual boundary feature columns at 15-minute frequency; no missing cells detected."
+    },
+    {
+      "name": "node_price_train_target",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/train/mengxi_node_price_selected.csv",
+      "role": "train",
+      "format": "csv",
+      "size_bytes": 1309898,
+      "shape": [
+        34922,
+        2
+      ],
+      "rank": 2,
+      "sample_count": 34922,
+      "row_count": 34922,
+      "dtype_summary": {
+        "times": "datetime_str(%Y-%m-%d %H:%M:%S)",
+        "A": "float64"
+      },
+      "missing_values": {
+        "times": 0,
+        "A": 0
+      },
+      "numeric_summary": {
+        "A": {
+          "count": 34922,
+          "min": -0.3181361837304473,
+          "max": 6.518610404636864,
+          "mean": 0.9420367021384379,
+          "std": 1.0748983003863362
+        }
+      },
+      "categorical_summary": {},
+      "id_columns": [
+        "times"
+      ],
+      "timestamp_columns": [
+        "times"
+      ],
+      "time_range": {
+        "times": {
+          "min": "2025-01-01 00:15:00",
+          "max": "2025-12-31 23:45:00"
+        }
+      },
+      "target": "A",
+      "notes": "Target file has 117 fewer timestamps than boundary features; major missing span around 2025-09-29."
+    },
+    {
+      "name": "predict_features_test",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/test/test_in_feature_ori.csv",
+      "role": "predict",
+      "format": "csv",
+      "size_bytes": 857441,
+      "shape": [
+        5664,
+        8
+      ],
+      "rank": 2,
+      "sample_count": 5664,
+      "row_count": 5664,
+      "dtype_summary": {
+        "times": "datetime_str(%Y-%m-%d %H:%M:%S)",
+        "系统负荷预测值": "float64",
+        "风光总加预测值": "float64",
+        "联络线预测值": "float64",
+        "风电预测值": "float64",
+        "光伏预测值": "float64",
+        "水电预测值": "float64",
+        "非市场化机组预测值": "float64"
+      },
+      "missing_values": {
+        "times": 0,
+        "系统负荷预测值": 0,
+        "风光总加预测值": 0,
+        "联络线预测值": 0,
+        "风电预测值": 0,
+        "光伏预测值": 0,
+        "水电预测值": 0,
+        "非市场化机组预测值": 0
+      },
+      "numeric_summary": {
+        "光伏预测值": {
+          "count": 5664,
+          "min": 0.000470564377895,
+          "max": 2.07825353592296,
+          "mean": 0.4768944062058707,
+          "std": 0.6788221524323137
+        },
+        "水电预测值": {
+          "count": 5664,
+          "min": 0.0032869377633292,
+          "max": 0.1284752957764352,
+          "mean": 0.03408509043247198,
+          "std": 0.02714657184175796
+        },
+        "系统负荷预测值": {
+          "count": 5664,
+          "min": 2.810166984921002,
+          "max": 3.445912783932839,
+          "mean": 3.068283833102341,
+          "std": 0.12236082743250543
+        },
+        "联络线预测值": {
+          "count": 5664,
+          "min": 0.0420772916150531,
+          "max": 0.2945417425935654,
+          "mean": 0.19664579769368454,
+          "std": 0.06970713319240768
+        },
+        "非市场化机组预测值": {
+          "count": 5664,
+          "min": 0.4656728927447607,
+          "max": 1.044947459968229,
+          "mean": 0.6920073902037246,
+          "std": 0.11793157955119117
+        },
+        "风光总加预测值": {
+          "count": 5664,
+          "min": 0.2027774811748768,
+          "max": 4.190498510588947,
+          "mean": 1.5652052725435928,
+          "std": 0.8917264576487602
+        },
+        "风电预测值": {
+          "count": 5664,
+          "min": 0.1893597341670299,
+          "max": 2.3351634527606024,
+          "mean": 1.0883108663377237,
+          "std": 0.5759767360788035
+        }
+      },
+      "categorical_summary": {},
+      "id_columns": [
+        "times"
+      ],
+      "timestamp_columns": [
+        "times"
+      ],
+      "time_range": {
+        "times": {
+          "min": "2026-01-01 00:00:00",
+          "max": "2026-02-28 23:45:00"
+        }
+      },
+      "target": null,
+      "notes": "Predict features exactly match the train predicted-feature schema and order (7 columns + times)."
+    },
+    {
+      "name": "output_demo_submission_example",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/output_demo.csv",
+      "role": "metadata",
+      "format": "csv",
+      "size_bytes": 161865,
+      "shape": [
+        5664,
+        3
+      ],
+      "rank": 2,
+      "sample_count": 5664,
+      "row_count": 5664,
+      "dtype_summary": {
+        "times": "datetime_str(%Y-%m-%d %H:%M:%S)",
+        "实时价格": "float64",
+        "power": "float64"
+      },
+      "missing_values": {
+        "times": 0,
+        "实时价格": 0,
+        "power": 0
+      },
+      "numeric_summary": {
+        "power": {
+          "count": 5664,
+          "min": -1000.0,
+          "max": 1000.0,
+          "mean": 0.0,
+          "std": 404.77377374232697
+        },
+        "实时价格": {
+          "count": 5664,
+          "min": 0.0,
+          "max": 0.0,
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "categorical_summary": {},
+      "id_columns": [
+        "times"
+      ],
+      "timestamp_columns": [
+        "times"
+      ],
+      "time_range": {
+        "times": {
+          "min": "2026-01-01 00:00:00",
+          "max": "2026-02-28 23:45:00"
+        }
+      },
+      "target": null,
+      "notes": "Submission template for 59 days. Columns are times, 实时价格, power. power values are {-1000,0,1000} with contiguous 8-step operations."
+    },
+    {
+      "name": "nwp_all_nc",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/all_nc",
+      "role": "metadata",
+      "format": "netcdf4/hdf5",
+      "size_bytes": 13339855776,
+      "shape": null,
+      "rank": null,
+      "sample_count": 424,
+      "row_count": null,
+      "dtype_summary": {
+        "file_container": "HDF5 signature 0x894844460d0a1a0a in sampled files",
+        "inferred_variables": [
+          "u100",
+          "v100",
+          "t2m",
+          "tp",
+          "tcc",
+          "sp",
+          "ghi"
+        ],
+        "inferred_dimensions": [
+          "time",
+          "lead_time/hour",
+          "channel",
+          "lat",
+          "lon"
+        ]
+      },
+      "missing_values": {},
+      "numeric_summary": {
+        "file_size_bytes_min": 31461924,
+        "file_size_bytes_max": 31461924,
+        "file_size_bytes_mean": 31461924.0
+      },
+      "categorical_summary": {},
+      "id_columns": [
+        "filename_date_yyyymmdd"
+      ],
+      "timestamp_columns": [
+        "filename_date_yyyymmdd"
+      ],
+      "time_range": {
+        "filename_date_yyyymmdd": {
+          "min": "20250101",
+          "max": "20260228"
+        }
+      },
+      "target": null,
+      "notes": "Reader libraries (xarray/netCDF4/h5py) unavailable in this run due uv cache FS restriction; internals inferred from file signature, embedded tokens, and competition spec."
+    },
+    {
+      "name": "competition_spec",
+      "path": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/competition_sais.json",
+      "role": "metadata",
+      "format": "json",
+      "size_bytes": 19307,
+      "shape": null,
+      "rank": null,
+      "sample_count": 1,
+      "row_count": null,
+      "dtype_summary": {
+        "container": "json"
+      },
+      "missing_values": {},
+      "numeric_summary": {},
+      "categorical_summary": {},
+      "id_columns": [],
+      "timestamp_columns": [],
+      "time_range": {},
+      "target": null,
+      "notes": "Contains official task description, metric, storage constraints, and submission instructions."
+    }
+  ],
+  "split_summary": {
+    "strategy": "time_based",
+    "train": {
+      "feature_source": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/train/mengxi_boundary_anon_filtered.csv",
+      "target_source": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/train/mengxi_node_price_selected.csv",
+      "time_start": "2025-01-01 00:15:00",
+      "time_end": "2025-12-31 23:45:00",
+      "feature_rows": 35039,
+      "target_rows": 34922,
+      "joined_rows_on_times": 34922,
+      "rows_missing_target_after_join": 117,
+      "days_with_full_96_target_points": 360
+    },
+    "validation": {
+      "status": "not_explicitly_provided",
+      "recommended_local_test": "rolling_time_split_on_2025_data"
+    },
+    "test": {
+      "status": "not_explicitly_provided"
+    },
+    "predict": {
+      "source": "/home/lingxi/PycharmProjects/MLProject/SaisNewEnergy/to_sais_new/test/test_in_feature_ori.csv",
+      "time_start": "2026-01-01 00:00:00",
+      "time_end": "2026-02-28 23:45:00",
+      "rows": 5664,
+      "days": 59,
+      "rows_per_day_expected": 96
+    }
+  },
+  "schema_alignment": {
+    "local_test_vs_final_output": {
+      "status": "profiled",
+      "checked_items": [
+        "feature column names",
+        "feature column order",
+        "feature dtypes",
+        "timestamp format",
+        "15-minute cadence",
+        "target availability in predict",
+        "ID alignment with output_demo",
+        "submission schema"
+      ],
+      "differences": [
+        "Training boundary file contains both 实际值 and 预测值 columns; predict file contains only 预测值 columns.",
+        "Target file has 117 missing timestamps vs boundary feature timeline.",
+        "Predict feature ranges exceed training ranges for 风光总加预测值, 风电预测值, 光伏预测值 (upper tail shift)."
+      ],
+      "risks": [
+        "If local_test trains with 实际值 columns, it will leak unavailable information and overestimate performance.",
+        "Timestamp gaps in target can break daily profit computation unless days with incomplete 96 points are excluded or imputed.",
+        "Submission must preserve exact timestamp order and row count (5664 for current test horizon).",
+        "NetCDF tensor shapes were not introspected in-file in this run; any direct netCDF feature extraction step needs a follow-up reader-enabled profiling pass."
+      ]
+    }
+  },
+  "target_summary": {
+    "target_name": "A",
+    "target_available_in_predict": false,
+    "distribution": {
+      "count": 34922,
+      "min": -0.3181361837304473,
+      "q01": -0.1590680918652236,
+      "q05": -0.1590680918652236,
+      "median": 0.8907813144452523,
+      "q95": 3.184543199141777,
+      "q99": 4.772042755956709,
+      "max": 6.518610404636864,
+      "mean": 0.9420367021383357,
+      "negative_ratio": 0.09558444533531871,
+      "gt4_ratio": 0.03427638737758433
+    },
+    "notes": "Target includes negative prices (~9.56%), which materially affects charge/discharge strategy."
+  },
+  "submission_contract": {
+    "contract_source": "competition_sais.json task submission section + output_demo.csv sample",
+    "required_artifact_type": "single_csv",
+    "required_filename": "output.csv",
+    "required_columns_in_order": [
+      "times",
+      "实时价格",
+      "power"
+    ],
+    "required_rows_formula": "96 * D",
+    "current_test_horizon_days": 59,
+    "current_test_expected_rows": 5664,
+    "timestamp_timezone": "Beijing time (UTC+8)",
+    "power_domain": [
+      -1000,
+      0,
+      1000
+    ],
+    "submission_output_path": "reports/submissions/output.csv",
+    "project_defined_unknown": false,
+    "notes": "In-repo artifact path is standardized to reports/submissions/output.csv for baseline runs, then uploaded as output.csv."
+  },
+  "quality_checks": {
+    "boundary_freq_breaks": 0,
+    "price_freq_breaks": 19,
+    "predict_freq_breaks": 0,
+    "duplicates": {
+      "boundary": 0,
+      "price": 0,
+      "predict": 0,
+      "output_demo": 0
+    },
+    "price_missing_timestamps_total": 117,
+    "price_missing_timestamps_by_day_top": [
+      [
+        "2025-09-29",
+        95
+      ],
+      [
+        "2025-01-06",
+        17
+      ],
+      [
+        "2025-01-12",
+        4
+      ],
+      [
+        "2025-09-30",
+        1
+      ]
+    ],
+    "output_demo_power_rule_violations": 0,
+    "output_demo_power_days_with_charge": 58,
+    "output_demo_power_days_with_discharge": 58,
+    "output_demo_power_days_with_both": 58,
+    "test_timestamps_equal_output_demo": true
+  }
+}

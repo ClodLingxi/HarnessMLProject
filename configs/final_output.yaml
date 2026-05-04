@@ -1,0 +1,8 @@
+seed: 42
+target: A
+dataloader: predict_dataloader
+model_output_path: models/exported/final_model.json
+canonical_output_path: reports/final_output.json
+submission_output_path: reports/submissions
+submission_format: project_defined_required
+prediction_output_path: reports/final_output.json

@@ -1,0 +1,106 @@
+{
+  "artifact_path": "reports/final_output.json",
+  "artifact_sha256": "356161ce29d49b4b2336aed10512e1e81007386b634efe8576739e37279cdcd7",
+  "artifact_snapshot_path": "reports/artifacts/final_output_20260504T072301Z_356161ce.json",
+  "canonical_artifact_path": "reports/final_output.json",
+  "canonical_artifact_sha256": "356161ce29d49b4b2336aed10512e1e81007386b634efe8576739e37279cdcd7",
+  "generated_at_utc": "2026-05-04T07:23:01Z",
+  "model_path": "models/exported/final_model.json",
+  "model_sha256": "f694bcb572e63d1b38c5bb5f48feef495b59cf8815e2d41aa18050680308003e",
+  "offline_metrics": {
+    "average_daily_profit": 1675.4126912288684,
+    "daily_profit_distribution": {
+      "count": 90,
+      "max": 5620.445149367228,
+      "mean": 1675.4126912288684,
+      "median": 1791.542163303899,
+      "min": -3150.343559390754,
+      "p25": 812.4619522291462,
+      "p75": 2476.76336166379
+    },
+    "dataloader": "test_dataloader",
+    "days_used": 360,
+    "dropped_incomplete_days": [
+      "2025-01-01",
+      "2025-01-06",
+      "2025-01-12",
+      "2025-09-29",
+      "2025-09-30"
+    ],
+    "dropped_without_target_rows": 117,
+    "folds": [
+      {
+        "average_daily_profit": 1878.108689111918,
+        "daily_profit_distribution": {
+          "count": 30,
+          "max": 5620.445149367228,
+          "mean": 1878.108689111918,
+          "median": 2247.534708849342,
+          "min": -3150.343559390754,
+          "p25": 620.409301999635,
+          "p75": 3011.4683664473614
+        },
+        "fold_index": 0,
+        "mae": 0.7203799220697051,
+        "rmse": 1.04514174663372,
+        "train_days": 269,
+        "val_days": 30
+      },
+      {
+        "average_daily_profit": 1651.9068369721797,
+        "daily_profit_distribution": {
+          "count": 30,
+          "max": 3110.4341704822286,
+          "mean": 1651.9068369721797,
+          "median": 1791.542163303899,
+          "min": 97.51112633476001,
+          "p25": 958.21684014571,
+          "p75": 2265.6012650531648
+        },
+        "fold_index": 1,
+        "mae": 0.3993420612226102,
+        "rmse": 0.5102272667604595,
+        "train_days": 299,
+        "val_days": 30
+      },
+      {
+        "average_daily_profit": 1496.2225476025078,
+        "daily_profit_distribution": {
+          "count": 30,
+          "max": 2990.4801270662037,
+          "mean": 1496.2225476025078,
+          "median": 1732.2912874352514,
+          "min": -2416.5855164897976,
+          "p25": 805.1138017254323,
+          "p75": 2387.456172166979
+        },
+        "fold_index": 2,
+        "mae": 0.4283610974491264,
+        "rmse": 0.6395058920756974,
+        "train_days": 329,
+        "val_days": 30
+      }
+    ],
+    "gap_days_between_train_and_val": 1,
+    "price_forecast_mae": 0.5160276935804805,
+    "price_forecast_rmse": 0.731624968489959,
+    "primary_metric": "average_daily_profit",
+    "rows_used": 34560
+  },
+  "offline_metrics_path": "reports/local_test_metrics.json",
+  "online_score_status": "pending_feedback",
+  "output_summary": {
+    "dataloader": "predict_dataloader",
+    "rows": 5664,
+    "submission_format": "csv"
+  },
+  "primary_submission_artifact_path": "reports/submissions/output.csv",
+  "record_type": "final_output",
+  "submission_artifacts": [
+    {
+      "artifact_path": "reports/submissions/output.csv",
+      "artifact_sha256": "802fa37305cf77f59e670ccd3c7b3bcf7d79046f06abb1ab8164e910723587e9",
+      "artifact_snapshot_path": "reports/artifacts/output_20260504T072301Z_802fa373.csv"
+    }
+  ]
+}

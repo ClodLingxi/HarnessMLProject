@@ -1,0 +1,27 @@
+{
+  "dataloader": "predict_dataloader",
+  "rows": 5664,
+  "days": 59,
+  "canonical_schema_version": "harness.final_output.v1",
+  "submission_artifacts": [
+    "reports/submissions/output.csv"
+  ],
+  "price_prediction_summary": {
+    "count": 5664,
+    "mean": 0.7591671266314179,
+    "min": -1.7046938903948543,
+    "p25": 0.1886003707924094,
+    "median": 0.8114579743351658,
+    "p75": 1.5234887164454876,
+    "max": 2.445503579701629
+  },
+  "power_summary": {
+    "count_charge_steps": 472,
+    "count_discharge_steps": 472,
+    "count_idle_steps": 4720
+  },
+  "source": {
+    "train_rows": 34922,
+    "predict_rows": 5664
+  }
+}

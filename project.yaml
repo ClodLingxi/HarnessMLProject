@@ -1,0 +1,82 @@
+name: "Sais2026Energy"
+type: "time_series_forecasting"
+status: active
+
+objective: Forecast next-day (D+1) 15-minute electricity prices for a Mengxi node and derive storage charge/discharge actions to maximize average daily profit under competition constraints.
+
+default_stack:
+  machine_learning_framework: torch
+  hyperparameter_tuning_framework: optuna
+  logging_system: swanlab
+  config_management_framework: hydra-core
+
+data:
+  source: local
+  raw_path: data/raw/to_sais_new
+  processed_path: data/processed
+  database_schema: database/schema.sql
+  in_memory_format: numpy.ndarray
+  shape_contract: project_defined
+  data_engineering_framework: null
+  profile_json_path: reports/data_profile.json
+  profile_report_path: reports/data_profile.md
+
+model:
+  framework: "torch"
+  baseline: baseline
+  target_metric: average_daily_profit
+  minimum_metric: 0.0
+
+tooling:
+  hyperparameter_tuning: optuna
+  logging: swanlab
+  config_management: hydra-core
+
+commands:
+  prepare_data: uv run --project . --directory . python scripts/prepare_data.py
+  local_test: uv run --project . --directory . python scripts/local_test.py
+  final_output: uv run --project . --directory . python scripts/final_output.py
+  record_online_score: uv run --project . --directory . python scripts/record_online_score.py --artifact <project-defined-submission-artifact> --metric <metric> --score <score>
+  test: uv run --project . --directory . python -m unittest discover tests
+
+workflows:
+  local_test:
+    description: Run local training/validation for forecast quality and storage-policy proxy metrics using the available training split.
+    default_dataloader: test_dataloader
+    metrics_path: reports/local_test_metrics.json
+  final_output:
+    description: Train on configured data and write canonical harness output plus project-specific submission artifact(s).
+    default_dataloader: predict_dataloader
+    canonical_output_path: reports/final_output.json
+    submission_output_path: reports/submissions
+    submission_format: project_defined_required
+    output_path: reports/final_output.json
+
+reports:
+  data_profile_path: reports/data_profile.json
+  data_profile_report_path: reports/data_profile.md
+  metrics_path: reports/metrics.json
+  local_test_metrics_path: reports/local_test_metrics.json
+  final_output_path: reports/final_output.json
+  final_output_submission_path: reports/submissions
+  final_output_submissions_path: reports/submissions
+  final_output_manifest_path: reports/final_output_manifest.json
+  final_output_history_path: reports/final_output_history.jsonl
+  final_output_local_test_audit_path: reports/final_output_local_test_audit.json
+  final_output_artifacts_path: reports/artifacts
+  online_scores_path: reports/online_scores.jsonl
+  latest_online_score_path: reports/latest_online_score.json
+  online_offline_alignment_path: reports/online_offline_alignment.md
+  iteration_summary_path: reports/iteration_summary.md
+
+digest_context:
+  project_alignment_path: docs/harness_digest/project_alignment.md
+  data_and_direction_rules_path: docs/harness_digest/data_and_direction_rules.md
+  baseline_plan_path: docs/harness_digest/baseline_plan.md
+
+standards:
+  require_tests: true
+  require_data_dictionary: true
+  require_data_profile: true
+  require_metrics_json: true
+  require_reproducible_seed: true

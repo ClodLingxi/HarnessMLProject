@@ -1,0 +1,3 @@
+framework: torch
+model_name: baseline
+random_state: 42
